@@ -25,6 +25,32 @@ import socialCharles from './assets/social-charles.jpg'
 import socialUxen from './assets/social-uxen.jpg'
 import socialChecate from './assets/social-checate.jpg'
 
+/* Vertical progress line replacing the native scrollbar */
+function ScrollProgress() {
+  const barRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0
+      if (barRef.current) barRef.current.style.transform = `scaleY(${progress})`
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  return (
+    <div className="scroll-progress" aria-hidden="true">
+      <div className="scroll-progress-bar" ref={barRef} />
+    </div>
+  )
+}
+
 /* Fade-up reveal on scroll */
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -553,6 +579,7 @@ function App() {
 
   return (
     <>
+      <ScrollProgress />
       <Nav open={menuOpen} onToggle={() => setMenuOpen((v) => !v)} />
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       <main>

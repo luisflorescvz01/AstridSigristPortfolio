@@ -18,6 +18,15 @@
 
 html {
   scroll-behavior: smooth;
+  /* native scrollbar is replaced by the .scroll-progress line */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
 }
 
 body {
